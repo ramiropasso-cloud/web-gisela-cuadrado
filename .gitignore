@@ -11,3 +11,6 @@ vista-previa/
 /index.html
 /netlify.toml
 /*.jpg
+/*.jpeg
+/*.png
+/*.webp
