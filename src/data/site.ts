@@ -5,7 +5,8 @@ export const site = {
   descripcion:
     'Sitio oficial de Gisela Cuadrado, diputada provincial de La Pampa (UCR). Energía, salud mental, niñez, entornos digitales y transparencia.',
   instagram: 'https://www.instagram.com/giselacuadrado_/',
-  // TODO cliente: X y Facebook, si tiene
+  facebook: 'https://www.facebook.com/GISELGRALPICO/',
+  // TODO cliente: X, si tiene
   redes: [] as { nombre: string; href: string }[],
   // TODO cliente: video de portada (MP4 8–15 s, sin audio, <4 MB) y póster
   heroVideo: '',      // '/assets/video/portada.mp4'

@@ -234,7 +234,7 @@ a:hover{color:var(--accent)}
 
 /* Header blanco */
 .site-header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);color:var(--ink)}
-.logo{color:var(--ink)}
+.logo{color:var(--accent)}
 .logo:hover{color:var(--accent)}
 .nav a:not(.btn):hover{color:var(--accent)}
 
