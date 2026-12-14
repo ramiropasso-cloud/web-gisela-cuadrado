@@ -242,7 +242,8 @@ a:hover{color:var(--accent)}
 .hero{background:radial-gradient(820px 600px at 84% 58%,var(--blue-tint) 0%,rgba(238,243,251,0) 72%),#fff;color:var(--ink)}
 .hero-eyebrow{color:var(--accent)}
 .hero-note{color:#8A95A6}
-.hero h1 span{color:var(--accent)}
+.hero h1 span{color:var(--ink)}
+.hero.has-video h1 span{color:#fff}
 .hero.has-video{background:var(--ink-2);color:#fff}
 .hero.has-video .btn-line{border-color:#fff;color:#fff}
 .hero.has-video .btn-dark{background:#fff;color:var(--ink)}
@@ -292,8 +293,8 @@ a:hover{color:var(--accent)}
 
 
 /* Retrato en la portada */
-.hero-photo{flex:0 1 420px;min-width:0;margin:0;aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative;box-shadow:22px 22px 0 var(--blue-line);background:var(--blue-tint)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-photo{flex:0 1 500px;min-width:0;margin:0;aspect-ratio:1/1;border-radius:24px;overflow:hidden;position:relative;box-shadow:22px 22px 0 var(--blue-line);background:var(--blue-tint)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:88% 50%}
 @media (max-width:900px){.hero-photo{box-shadow:none;flex-basis:100%;aspect-ratio:1/1}}
 
 /* Sobre Gisela */
