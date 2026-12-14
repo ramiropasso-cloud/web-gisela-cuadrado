@@ -312,3 +312,25 @@ a:hover{color:var(--accent)}
 .hero-inner{align-items:center}
 .hero{justify-content:center}
 .hero-inner{padding-top:72px;padding-bottom:72px}
+
+/* Carrusel de "Ahora" (sin JS los slides se ven uno debajo del otro) */
+.car-viewport{overflow:hidden;touch-action:pan-y pinch-zoom}
+.car-slide + .car-slide{margin-top:64px}
+.car-slide .split{padding-bottom:24px}
+.car.is-ready .car-track{display:flex;transition:transform .5s ease}
+.car.is-ready .car-slide{flex:0 0 100%;min-width:0;margin:0;display:flex;align-items:center}
+.car.is-ready .car-slide .split{width:100%;align-content:center}
+.car-controls{display:flex;align-items:center;gap:12px;margin-top:32px}
+.car-arrow{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.car-arrow:hover{background:var(--ink);color:var(--white)}
+.car-dots{display:flex}
+.car-dot{width:28px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.car-dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--border)}
+.car-dot[aria-current="true"]::before{background:var(--accent)}
+.car-count{margin-left:auto;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--text-3)}
+@media (max-width:640px){
+  .car.is-ready .car-slide{align-items:flex-start}
+  .car.is-ready .car-slide .split{align-content:flex-start}
+  .car-controls{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.car.is-ready .car-track{transition:none}}

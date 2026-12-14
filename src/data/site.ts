@@ -11,9 +11,6 @@ export const site = {
   // TODO cliente: video de portada (MP4 8–15 s, sin audio, <4 MB) y póster
   heroVideo: '',      // '/assets/video/portada.mp4'
   heroPoster: '',     // '/assets/img/portada.jpg'
-  // Foto de la recorrida (entregada por el cliente, 1440 px cuadrada). Ideal: 4:3 de 1600 px o más.
-  ahoraFoto: '/assets/img/vaca-muerta.jpg',
-  ahoraFotoAlt: 'Gisela Cuadrado recorre Aguada Pichana Este, Neuquén',
   retrato: '/assets/img/portada.jpg',
   retratoAlt: 'Gisela Cuadrado, diputada provincial, exponiendo en la Legislatura de La Pampa',
   fotoSobre: '/assets/img/gisela-comision.jpg',

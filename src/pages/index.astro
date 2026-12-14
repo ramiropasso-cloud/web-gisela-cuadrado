@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Ahora from '../components/Ahora.astro';
 import { site, ig } from '../data/site';
 
 const ejes = (await getCollection('ejes')).sort((a, b) => a.data.orden - b.data.orden);
@@ -49,21 +50,7 @@ const countOf = (id: string) => iniciativas.filter((i) => i.data.eje === id).len
     </div>
 
     <!-- AHORA -->
-    <section id="ahora" class="section-pad">
-      <div class="wrap split">
-        <div class:list={['ahora-media', { 'media-slot': !site.ahoraFoto }]}>
-          {site.ahoraFoto ? <img src={site.ahoraFoto} alt={site.ahoraFotoAlt} loading="lazy" width="1600" height="1200"> : 'Foto · Recorrida por Aguada Pichana Este, Neuquén'}
-          <span class="pill">Ahora · Oct 2026</span>
-        </div>
-        <div class="ahora-copy">
-          <span class="eyebrow" style="color:var(--accent)">Energía</span>
-          <h2 class="display">La Pampa tiene que aprovechar Vaca Muerta.</h2>
-          <p>Junto al diputado Lucas Lazaric recorrió los yacimientos no convencionales, se reunió con la Legislatura neuquina y visitó el Instituto Vaca Muerta. Es la continuidad del trabajo de fiscalización que empezó con El Medanito.</p>
-          <blockquote>“El desarrollo tiene que ir acompañado de infraestructura y capacitación.”</blockquote>
-          <a href="#gestion" data-filter="energia" style="font-weight:700">Ver toda la agenda energética →</a>
-        </div>
-      </div>
-    </section>
+    <Ahora />
 
     <!-- EJES -->
     <section id="ejes" class="light section-pad">

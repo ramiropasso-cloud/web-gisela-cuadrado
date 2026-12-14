@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+
+// Los 5 más recientes, el más nuevo primero. Los anteriores dejan de verse acá.
+const slides = (await getCollection('ahora'))
+  .sort((a, b) => b.data.fecha.localeCompare(a.data.fecha))
+  .slice(0, 5);
+
+const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+const mesDe = (f: string) => `${meses[Number(f.slice(5, 7)) - 1]} ${f.slice(0, 4)}`;
+const varios = slides.length > 1;
+const dos = (n: number) => String(n).padStart(2, '0');
+---
+<section id="ahora" class="section-pad car" aria-roledescription="carrusel" aria-label="Ahora" tabindex={varios ? 0 : undefined}>
+  <div class="car-viewport">
+    <div class="car-track" aria-live="polite">
+      {slides.map(({ data: d }, i) => (
+        <div class="car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`}>
+          <div class="wrap split">
+            <div class="ahora-media">
+              <img src={d.imagen} alt={d.imagen_alt} loading="lazy" width="1600" height="1200">
+              <span class="pill">Ahora · {mesDe(d.fecha)}</span>
+            </div>
+            <div class="ahora-copy">
+              <span class="eyebrow" style="color:var(--accent)">{d.categoria}</span>
+              <h2 class="display">{d.titulo}</h2>
+              <p>{d.texto}</p>
+              {d.destacado && <blockquote>{d.destacado}</blockquote>}
+              <a href="#gestion" data-filter={d.link_filtro} style="font-weight:700">{d.link_texto}</a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {varios && (
+    <div class="wrap car-controls">
+      <button class="car-arrow" type="button" data-prev aria-label="Anterior">←</button>
+      <div class="car-dots">
+        {slides.map((_, i) => <button class="car-dot" type="button" aria-label={`Ir al ${i + 1} de ${slides.length}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+      </div>
+      <button class="car-arrow" type="button" data-next aria-label="Siguiente">→</button>
+      <span class="car-count" aria-hidden="true">01 / {dos(slides.length)}</span>
+    </div>
+  )}
+</section>
+
+<script>
+  const car = document.querySelector<HTMLElement>('#ahora.car');
+  const slides = car ? Array.from(car.querySelectorAll<HTMLElement>('.car-slide')) : [];
+  if (car && slides.length > 1) {
+    const track = car.querySelector<HTMLElement>('.car-track')!;
+    const view = car.querySelector<HTMLElement>('.car-viewport')!;
+    const dots = Array.from(car.querySelectorAll<HTMLElement>('.car-dot'));
+    const count = car.querySelector<HTMLElement>('.car-count')!;
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let actual = 0, timer = 0, encima = false, frenado = false;
+
+    const dos = (n: number) => String(n).padStart(2, '0');
+    function ir(n: number) {
+      actual = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(-${actual * 100}%)`;
+      slides.forEach((s, i) => { s.inert = i !== actual; });
+      dots.forEach((d, i) => i === actual ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+      count.textContent = `${dos(actual + 1)} / ${dos(slides.length)}`;
+      programar();
+    }
+    // Avance cada 7 s. Mientras avanza solo, el lector de pantalla no anuncia cada cambio.
+    function programar() {
+      clearTimeout(timer);
+      const solo = !encima && !frenado && !quieto.matches;
+      track.setAttribute('aria-live', solo ? 'off' : 'polite');
+      if (solo) timer = window.setTimeout(() => ir(actual + 1), 7000);
+    }
+    // Tocar o usar el teclado detiene el avance automático; el mouse solo lo pausa.
+    const frenar = () => { frenado = true; programar(); };
+
+    car.classList.add('is-ready');
+    car.querySelector('[data-prev]')!.addEventListener('click', () => ir(actual - 1));
+    car.querySelector('[data-next]')!.addEventListener('click', () => ir(actual + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => ir(i)));
+    car.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { encima = true; programar(); } });
+    car.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { encima = false; programar(); } });
+    car.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) frenar(); });
+    car.addEventListener('keydown', (e) => {
+      frenar();
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      // El foco pasa a la sección para que no se pierda dentro del slide que sale.
+      if (view.contains(document.activeElement)) car.focus({ preventScroll: true });
+      ir(actual + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    let x = 0, y = 0;
+    car.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; frenar(); }, { passive: true });
+    view.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) ir(actual + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    quieto.addEventListener('change', programar);
+    ir(0);
+  }
+</script>
