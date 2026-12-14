@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title = site.titulo, description = site.descripcion, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(site.ogImage, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.nombre,
+  jobTitle: 'Diputada provincial',
+  affiliation: { '@type': 'Organization', name: 'Unión Cívica Radical' },
+  worksFor: { '@type': 'Organization', name: 'Cámara de Diputados de La Pampa' },
+  url: new URL('/', Astro.site).href,
+  sameAs: [site.instagram, ...site.redes.map((r) => r.href)],
+};
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex">}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0B0F14">
+
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content="Diputada provincial por La Pampa · UCR. Energía, salud mental, niñez, entornos digitales y transparencia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  {site.plausibleDomain && <script defer data-domain={site.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
+  {site.ga4Id && <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
+  {site.ga4Id && <script is:inline define:vars={{ id: site.ga4Id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',id);</script>}
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <slot />
+</body>
+</html>

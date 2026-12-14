@@ -1,0 +1,32 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const ejes = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/ejes' }),
+  schema: z.object({ orden: z.number(), label: z.string(), desc: z.string() }),
+});
+
+const iniciativas = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/iniciativas' }),
+  schema: z.object({
+    fecha: z.string(),        // texto visible: "Oct 2026"
+    orden: z.number(),        // mayor = más reciente (arriba)
+    eje: z.string(),          // id de un eje (nombre del archivo en ejes/)
+    titulo: z.string(),
+    texto: z.string(),
+  }),
+});
+
+const reels = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/reels' }),
+  schema: z.object({
+    orden: z.number(),
+    titulo: z.string(),
+    src: z.string().default(''),   // ej. /assets/reels/01.mp4 o /assets/reels/01.jpg (vacío = recuadro oscuro)
+    poster: z.string().default(''),  // portada JPG del reel
+    href: z.string(),              // link al reel en Instagram
+  }),
+});
+
+export const collections = { ejes, iniciativas, reels };

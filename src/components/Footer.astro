@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-name">Gisela <span>Cuadrado</span></div>
+    <div class="footer-row">
+      <span>Diputada provincial · Bloque UCR · Cámara de Diputados de La Pampa, Centro Cívico, Santa Rosa</span>
+      <div class="social">
+        <a href={site.instagram} aria-label="Instagram" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        {site.redes.map((r) => <a href={r.href} aria-label={r.nombre} target="_blank" rel="noopener">{r.nombre.slice(0, 1)}</a>)}
+      </div>
+      <span>© 2026 · Sitio oficial · <a href="/privacidad">Privacidad</a></span>
+    </div>
+  </div>
+</footer>

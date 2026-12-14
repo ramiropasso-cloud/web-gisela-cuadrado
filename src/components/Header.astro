@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+const { home = true } = Astro.props;
+const p = home ? '' : '/';
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href={home ? "#top" : "/"}>GISELA CUADRADO</a>
+    <nav class="nav" aria-label="Principal">
+      <a href={`${p}#ahora`}>Ahora</a>
+      <a href={`${p}#ejes`}>Ejes</a>
+      <a href={`${p}#gestion`}>Gestión</a>
+      <a href={`${p}#redes`}>Redes</a>
+      {site.formulario
+        ? <a class="btn btn-dark" href={`${p}#escucha`}>Escribile</a>
+        : <a class="btn btn-dark" href={site.instagram} target="_blank" rel="noopener">Instagram</a>}
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Política de privacidad — Gisela Cuadrado" description="Cómo se usan los datos personales que se envían a través de este sitio (Ley 25.326)." noindex>
+  <Header home={false} />
+  <main id="contenido" class="wrap legal">
+    <h1 class="display">Política de privacidad</h1>
+    {site.formulario ? (
+    <Fragment>
+    <p>Este sitio recoge datos personales únicamente cuando vos los enviás de forma voluntaria a través del formulario <strong>“Canal de escucha”</strong>. El tratamiento se rige por la Ley 25.326 de Protección de Datos Personales de la República Argentina.</p>
+    <h2>Qué datos recogemos</h2>
+    <p>Nombre, localidad, medio de contacto opcional, tema y mensaje (canal de escucha).</p>
+    <h2>Para qué los usamos</h2>
+    <p>Para leer y responder tus mensajes. No se ceden a terceros ni se usan con otros fines.</p>
+    <h2>Tus derechos</h2>
+    <p>Podés solicitar el acceso, la rectificación o la supresión de tus datos, escribiendo al correo oficial del sitio: <strong>[TODO: correo oficial]</strong>.</p>
+    <p>La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, tiene la atribución de atender las denuncias y reclamos por incumplimiento de las normas de protección de datos personales.</p>
+    </Fragment>
+    ) : (
+    <p>Este sitio no tiene formularios ni registro de usuarios, y no te pide datos personales.</p>
+    )}
+    <h2>Padrón electoral</h2>
+    <p>El enlace “Consultar el padrón” lleva al sitio oficial de la Justicia Nacional Electoral (padron.gob.ar). Los datos que ingreses allí los recibe esa institución, no este sitio.</p>
+    <h2>Medición</h2>
+    <p>Si se activa una herramienta de medición, se usa para conocer el uso general del sitio, sin identificarte personalmente.</p>
+    <p><a href="/" style="font-weight:700;text-decoration:underline">← Volver al inicio</a></p>
+  </main>
+  <Footer />
+</Base>

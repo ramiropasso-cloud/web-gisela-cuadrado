@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+
+# Quedan solo en esta compu (el repositorio es público)
+referencia/
+vista-previa/
+.vscode/
+/README.md
+/CLAUDE_CODE.md
+/index.html
+/netlify.toml
+/*.jpg
