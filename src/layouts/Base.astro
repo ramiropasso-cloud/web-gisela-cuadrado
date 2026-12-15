@@ -2,10 +2,10 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 
-interface Props { title?: string; description?: string; noindex?: boolean }
-const { title = site.titulo, description = site.descripcion, noindex = false } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string }
+const { title = site.titulo, description = site.descripcion, noindex = false, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(site.ogImage, Astro.site).href;
+const ogImage = new URL(image ?? site.ogImage, Astro.site).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',

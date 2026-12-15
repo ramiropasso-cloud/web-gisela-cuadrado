@@ -24,6 +24,8 @@ const ahora = defineCollection({
     fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), // "2026-12-01": ordena y muestra "Dic 2026"
     categoria: z.string(),
     titulo: z.string(),
+    titulo_nota: z.string().default(''), // titular de la nota completa (si falta, se usa el título)
+    bajada: z.string().default(''),   // subtítulo de la nota completa (si falta, se usa el texto)
     texto: z.string(),
     destacado: z.string().default(''),
     link_texto: z.string(),

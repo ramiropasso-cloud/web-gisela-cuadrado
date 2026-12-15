@@ -1,20 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
+import { todasLasNoticias, mesDe, tieneNota, urlDe } from '../data/noticias';
 
-// Los 5 más recientes, el más nuevo primero. Los anteriores dejan de verse acá.
-const slides = (await getCollection('ahora'))
-  .sort((a, b) => b.data.fecha.localeCompare(a.data.fecha))
-  .slice(0, 5);
+// Las 3 más recientes, la más nueva primero. El resto se lee en /noticias.
+const slides = (await todasLasNoticias()).slice(0, 3);
 
-const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-const mesDe = (f: string) => `${meses[Number(f.slice(5, 7)) - 1]} ${f.slice(0, 4)}`;
 const varios = slides.length > 1;
 const dos = (n: number) => String(n).padStart(2, '0');
 ---
 <section id="ahora" class="section-pad car" aria-roledescription="carrusel" aria-label="Ahora" tabindex={varios ? 0 : undefined}>
   <div class="car-viewport">
     <div class="car-track" aria-live="polite">
-      {slides.map(({ data: d }, i) => (
+      {slides.map((n, i) => { const d = n.data; return (
         <div class="car-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`}>
           <div class="wrap split">
             <div class="ahora-media">
@@ -26,24 +22,30 @@ const dos = (n: number) => String(n).padStart(2, '0');
               <h2 class="display">{d.titulo}</h2>
               <p>{d.texto}</p>
               {d.destacado && <blockquote>{d.destacado}</blockquote>}
-              <a href="#gestion" data-filter={d.link_filtro} style="font-weight:700">{d.link_texto}</a>
+              <div class="ahora-links">
+                {tieneNota(n) && <a href={urlDe(n)}>Leer la nota completa →</a>}
+                <a href="#gestion" data-filter={d.link_filtro}>{d.link_texto}</a>
+              </div>
             </div>
           </div>
         </div>
-      ))}
+      ); })}
     </div>
   </div>
 
-  {varios && (
-    <div class="wrap car-controls">
-      <button class="car-arrow" type="button" data-prev aria-label="Anterior">←</button>
-      <div class="car-dots">
-        {slides.map((_, i) => <button class="car-dot" type="button" aria-label={`Ir al ${i + 1} de ${slides.length}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
-      </div>
-      <button class="car-arrow" type="button" data-next aria-label="Siguiente">→</button>
-      <span class="car-count" aria-hidden="true">01 / {dos(slides.length)}</span>
-    </div>
-  )}
+  <div class="wrap car-controls">
+    {varios && (
+      <>
+        <button class="car-arrow" type="button" data-prev aria-label="Anterior">←</button>
+        <div class="car-dots">
+          {slides.map((_, i) => <button class="car-dot" type="button" aria-label={`Ir al ${i + 1} de ${slides.length}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+        </div>
+        <button class="car-arrow" type="button" data-next aria-label="Siguiente">→</button>
+        <span class="car-count" aria-hidden="true">01 / {dos(slides.length)}</span>
+      </>
+    )}
+    <a class="car-more" href="/noticias/">Todas las noticias →</a>
+  </div>
 </section>
 
 <script>
