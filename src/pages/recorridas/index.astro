@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Recorrida from '../../components/Recorrida.astro';
+
+const recorridas = (await getCollection('recorridas')).sort((a, b) => b.data.orden - a.data.orden);
+---
+<Base title="En territorio — Gisela Cuadrado" description="Recorridas de Gisela Cuadrado, diputada provincial de La Pampa, por los pueblos de la provincia: reuniones con autoridades locales, visitas a instituciones y charlas con vecinos.">
+  <Header home={false} />
+  <main id="contenido">
+    <div class="wrap noticias-top">
+      <h1 class="display">En territorio</h1>
+      <p class="recorridas-intro">Todas las recorridas por los pueblos de La Pampa, de la más reciente a la más antigua.</p>
+    </div>
+    <div class="wrap recorridas-todas">
+      {recorridas.map((r) => <Recorrida r={r.data} id={r.id} />)}
+    </div>
+  </main>
+  <Footer />
+</Base>

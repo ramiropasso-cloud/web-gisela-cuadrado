@@ -1,0 +1,13 @@
+{
+  "orden": 2,
+  "lugar": "Castex",
+  "fecha": "",
+  "texto": "Visité la municipalidad de Castex.",
+  "fotos": [
+    { "src": "/assets/img/recorrida/castex/01.jpg", "alt": "Reunión de trabajo en una oficina de Castex con materiales didácticos sobre la mesa" },
+    { "src": "/assets/img/recorrida/castex/02.jpg", "alt": "Gisela Cuadrado con referentes locales de Castex en una reunión de trabajo" },
+    { "src": "/assets/img/recorrida/castex/03.jpg", "alt": "Intercambio con referentes de Castex alrededor de una canasta con juegos y materiales" },
+    { "src": "/assets/img/recorrida/castex/04.jpg", "alt": "Gisela Cuadrado conversando con una referente local en un despacho de Castex" },
+    { "src": "/assets/img/recorrida/castex/05.jpg", "alt": "Gisela Cuadrado en una entrevista de trabajo con una funcionaria de Castex" }
+  ]
+}

@@ -1,0 +1,16 @@
+---
+// Un bloque de recorrida: lugar, fecha/texto opcionales y grilla de fotos.
+const { r, id } = Astro.props;
+---
+<article class="recorrida" id={id}>
+  <header class="recorrida-head">
+    <h3>{r.lugar}</h3>
+    {r.fecha && <span class="recorrida-fecha">{r.fecha}</span>}
+  </header>
+  {r.texto && <p class="recorrida-texto">{r.texto}</p>}
+  <ul class="recorrida-fotos">
+    {r.fotos.map((f) => (
+      <li><a href={f.src} target="_blank" rel="noopener"><img src={f.src} alt={f.alt} loading="lazy" width="640" height="480"></a></li>
+    ))}
+  </ul>
+</article>

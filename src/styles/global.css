@@ -391,3 +391,6 @@ a:hover{color:var(--accent)}
 .recorrida-fotos img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .recorrida-fotos a:hover img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.recorrida-fotos img{transition:none}}
+.recorridas-intro{margin:20px 0 0;max-width:60ch;color:var(--text-2);font-size:19px}
+.recorridas-todas{padding-bottom:112px}
+.recorridas-todas .recorrida{scroll-margin-top:96px}

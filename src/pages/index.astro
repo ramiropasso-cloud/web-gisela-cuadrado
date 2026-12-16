@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Ahora from '../components/Ahora.astro';
+import Recorrida from '../components/Recorrida.astro';
 import { site, ig } from '../data/site';
 
 const ejes = (await getCollection('ejes')).sort((a, b) => a.data.orden - b.data.orden);
@@ -181,20 +182,8 @@ const countOf = (id: string) => iniciativas.filter((i) => i.data.eje === id).len
           <h2 class="display">En<br>territorio</h2>
           <p>Reuniones con autoridades locales, visitas a instituciones y charlas con vecinos en cada pueblo que recorremos. Esta sección se va actualizando con cada visita.</p>
         </div>
-        {recorridas.map((r) => (
-          <article class="recorrida">
-            <header class="recorrida-head">
-              <h3>{r.data.lugar}</h3>
-              {r.data.fecha && <span class="recorrida-fecha">{r.data.fecha}</span>}
-            </header>
-            {r.data.texto && <p class="recorrida-texto">{r.data.texto}</p>}
-            <ul class="recorrida-fotos">
-              {r.data.fotos.map((f) => (
-                <li><a href={f.src} target="_blank" rel="noopener"><img src={f.src} alt={f.alt} loading="lazy" width="640" height="480"></a></li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        {recorridas[0] && <Recorrida r={recorridas[0].data} id={recorridas[0].id} />}
+        {recorridas.length > 1 && <a class="btn btn-dark" href="/recorridas/" style="margin-top:32px">Ver todas las recorridas →</a>}
       </div>
     </section>
 
