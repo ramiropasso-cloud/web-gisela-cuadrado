@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giselacuadrado.com/sitemap-index.xml
