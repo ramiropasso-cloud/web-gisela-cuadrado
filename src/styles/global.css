@@ -379,3 +379,15 @@ a:hover{color:var(--accent)}
 .nota-cuerpo blockquote p{font-size:22px;font-weight:600;color:var(--ink)}
 .nota-pie{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
 @media (max-width:640px){.nota{padding-top:36px}.nota-cuerpo p,.nota-cuerpo li{font-size:17px}.nota-lead{font-size:19px}}
+
+/* En territorio */
+.recorrida + .recorrida{margin-top:64px;padding-top:48px;border-top:1px solid rgba(0,0,0,.12)}
+.recorrida-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.recorrida-head h3{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.05;text-transform:uppercase;margin:0;color:var(--accent)}
+.recorrida-fecha{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.recorrida-texto{margin:12px 0 28px;max-width:60ch;color:var(--text-2)}
+.recorrida-fotos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.recorrida-fotos a{display:block;overflow:hidden;border-radius:20px;aspect-ratio:4/3;background:var(--ink-3)}
+.recorrida-fotos img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.recorrida-fotos a:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.recorrida-fotos img{transition:none}}

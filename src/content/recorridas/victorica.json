@@ -1,0 +1,16 @@
+{
+  "orden": 1,
+  "lugar": "Victorica",
+  "fecha": "",
+  "texto": "",
+  "fotos": [
+    { "src": "/assets/img/recorrida/victorica/01.jpg", "alt": "Gisela Cuadrado en una reunión de trabajo en Victorica" },
+    { "src": "/assets/img/recorrida/victorica/02.jpg", "alt": "Gisela Cuadrado frente al cartel del Honorable Concejo Deliberante de Victorica" },
+    { "src": "/assets/img/recorrida/victorica/03.jpg", "alt": "Gisela Cuadrado conversando con una referente local en una institución de Victorica" },
+    { "src": "/assets/img/recorrida/victorica/04.jpg", "alt": "Gisela Cuadrado recorriendo un patio de Victorica" },
+    { "src": "/assets/img/recorrida/victorica/05.jpg", "alt": "Gisela Cuadrado firmando documentos en una reunión institucional" },
+    { "src": "/assets/img/recorrida/victorica/06.jpg", "alt": "Reunión de trabajo en un despacho de Victorica" },
+    { "src": "/assets/img/recorrida/victorica/07.jpg", "alt": "Encuentro con vecinos y emprendedores de Victorica en un café" },
+    { "src": "/assets/img/recorrida/victorica/08.jpg", "alt": "Gisela Cuadrado con una artesana de Victorica que muestra platos de madera" }
+  ]
+}

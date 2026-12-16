@@ -9,6 +9,7 @@ import { site, ig } from '../data/site';
 const ejes = (await getCollection('ejes')).sort((a, b) => a.data.orden - b.data.orden);
 const iniciativas = (await getCollection('iniciativas')).sort((a, b) => b.data.orden - a.data.orden);
 const reels = (await getCollection('reels')).sort((a, b) => a.data.orden - b.data.orden);
+const recorridas = (await getCollection('recorridas')).sort((a, b) => b.data.orden - a.data.orden);
 const labelOf = Object.fromEntries(ejes.map((e) => [e.id, e.data.label]));
 const cinta = site.cinta.replace(/\s*·\s*$/, '').split(' · ');
 const countOf = (id: string) => iniciativas.filter((i) => i.data.eje === id).length;
@@ -173,8 +174,32 @@ const countOf = (id: string) => iniciativas.filter((i) => i.data.eje === id).len
       </div>
     </section>
 
+    <!-- EN TERRITORIO -->
+    <section id="territorio" class="light section-pad">
+      <div class="wrap">
+        <div class="head-row" style="margin-bottom:40px">
+          <h2 class="display">En<br>territorio</h2>
+          <p>Reuniones, visitas a instituciones y charlas con vecinos en cada pueblo que recorremos. Esta sección se va actualizando con cada visita.</p>
+        </div>
+        {recorridas.map((r) => (
+          <article class="recorrida">
+            <header class="recorrida-head">
+              <h3>{r.data.lugar}</h3>
+              {r.data.fecha && <span class="recorrida-fecha">{r.data.fecha}</span>}
+            </header>
+            {r.data.texto && <p class="recorrida-texto">{r.data.texto}</p>}
+            <ul class="recorrida-fotos">
+              {r.data.fotos.map((f) => (
+                <li><a href={f.src} target="_blank" rel="noopener"><img src={f.src} alt={f.alt} loading="lazy" width="640" height="480"></a></li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
     {site.formulario && (
-    
+
     <section id="escucha" class="escucha section-pad">
       <div class="wrap split" style="align-items:flex-start">
         <div class="escucha-copy">

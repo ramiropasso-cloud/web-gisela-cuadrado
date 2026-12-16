@@ -46,4 +46,15 @@ const reels = defineCollection({
   }),
 });
 
-export const collections = { ejes, iniciativas, reels, ahora };
+const recorridas = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/recorridas' }),
+  schema: z.object({
+    orden: z.number(),                 // mayor = más reciente (arriba)
+    lugar: z.string(),                 // "Victorica"
+    fecha: z.string().default(''),     // texto libre opcional: "Diciembre 2026"
+    texto: z.string().default(''),
+    fotos: z.array(z.object({ src: z.string(), alt: z.string() })).min(1),
+  }),
+});
+
+export const collections = { ejes, iniciativas, reels, ahora, recorridas };
