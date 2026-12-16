@@ -160,6 +160,18 @@ const countOf = (id: string) => iniciativas.filter((i) => i.data.eje === id).len
       </div>
     </section>
 
+    <!-- EN TERRITORIO -->
+    <section id="territorio" class="light section-pad">
+      <div class="wrap">
+        <div class="head-row" style="margin-bottom:40px">
+          <h2 class="display">En<br>territorio</h2>
+          <p>Reuniones con autoridades locales, visitas a instituciones y charlas con vecinos en cada pueblo que recorremos. Esta sección se va actualizando con cada visita.</p>
+        </div>
+        {recorridas[0] && <Recorrida r={recorridas[0].data} id={recorridas[0].id} />}
+        {recorridas.length > 1 && <a class="btn btn-dark" href="/recorridas/" style="margin-top:32px">Ver todas las recorridas →</a>}
+      </div>
+    </section>
+
     <!-- PADRÓN ELECTORAL -->
     <section id="padron" class="white section-pad">
       <div class="wrap split" style="align-items:center">
@@ -172,18 +184,6 @@ const countOf = (id: string) => iniciativas.filter((i) => i.data.eje === id).len
           <a class="btn btn-accent" href="https://www.padron.gob.ar/" target="_blank" rel="noopener" style="min-height:56px;font-size:17px" data-track="click_padron">Consultar el padrón →</a>
           <span style="font-size:13px;line-height:1.5;color:var(--text-3)">Se abre en padron.gob.ar, el sitio oficial. Este sitio no recibe ni guarda tus datos.</span>
         </div>
-      </div>
-    </section>
-
-    <!-- EN TERRITORIO -->
-    <section id="territorio" class="light section-pad">
-      <div class="wrap">
-        <div class="head-row" style="margin-bottom:40px">
-          <h2 class="display">En<br>territorio</h2>
-          <p>Reuniones con autoridades locales, visitas a instituciones y charlas con vecinos en cada pueblo que recorremos. Esta sección se va actualizando con cada visita.</p>
-        </div>
-        {recorridas[0] && <Recorrida r={recorridas[0].data} id={recorridas[0].id} />}
-        {recorridas.length > 1 && <a class="btn btn-dark" href="/recorridas/" style="margin-top:32px">Ver todas las recorridas →</a>}
       </div>
     </section>
 
