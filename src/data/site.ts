@@ -1,9 +1,9 @@
 // Datos generales del sitio. Lo que está vacío ('') se completa cuando el cliente entregue el material.
 export const site = {
   nombre: 'Gisela Cuadrado',
-  titulo: 'Gisela Cuadrado — Diputada provincial de La Pampa',
+  titulo: 'Gisela Cuadrado | Diputada provincial UCR · La Pampa',
   descripcion:
-    'Sitio oficial de Gisela Cuadrado, diputada provincial de La Pampa (UCR). Energía, salud mental, niñez, entornos digitales y transparencia.',
+    'Gisela Cuadrado, abogada y diputada provincial de La Pampa por la UCR (Unión Cívica Radical), de General Pico. Proyectos, gestión en la Legislatura, noticias y recorridas.',
   instagram: 'https://www.instagram.com/giselacuadrado_/',
   facebook: 'https://www.facebook.com/GISELGRALPICO/',
   // TODO cliente: X, si tiene
@@ -17,6 +17,8 @@ export const site = {
   fotoSobreAlt: 'Gisela Cuadrado escuchando durante una reunión de comisión',
   // TODO cliente: imagen 1200×630 para compartir en redes
   ogImage: '/assets/og.jpg',
+  // Google Search Console: pegar acá el código de verificación (content de la metaetiqueta google-site-verification)
+  googleVerification: '',
   // TODO cliente: correo oficial (se configura en Netlify → Forms → Notifications)
   // Formulario de contacto: desactivado hasta mejorarlo con el equipo. Cambiar a true para mostrarlo.
   formulario: false,

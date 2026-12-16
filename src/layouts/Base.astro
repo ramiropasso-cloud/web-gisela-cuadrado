@@ -2,21 +2,43 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 
-interface Props { title?: string; description?: string; noindex?: boolean; image?: string }
-const { title = site.titulo, description = site.descripcion, noindex = false, image } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string; article?: { fecha: string } }
+const { title = site.titulo, description = site.descripcion, noindex = false, image, article } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image ?? site.ogImage, Astro.site).href;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const origin = new URL('/', Astro.site).href;
+const persona = {
   '@type': 'Person',
+  '@id': origin + '#persona',
   name: site.nombre,
   jobTitle: 'Diputada provincial',
-  affiliation: { '@type': 'Organization', name: 'Unión Cívica Radical' },
+  description: 'Abogada y diputada provincial de La Pampa por la Unión Cívica Radical (UCR).',
+  image: new URL(site.retrato, Astro.site).href,
+  homeLocation: { '@type': 'Place', name: 'General Pico, La Pampa, Argentina' },
+  affiliation: { '@type': 'Organization', name: 'Unión Cívica Radical (UCR)' },
   worksFor: { '@type': 'Organization', name: 'Cámara de Diputados de La Pampa' },
-  url: new URL('/', Astro.site).href,
-  sameAs: [site.instagram, ...site.redes.map((r) => r.href)],
+  url: origin,
+  sameAs: [site.instagram, site.facebook, ...site.redes.map((r) => r.href)],
 };
+const graph: any[] = [
+  persona,
+  { '@type': 'WebSite', '@id': origin + '#sitio', url: origin, name: 'Gisela Cuadrado', inLanguage: 'es-AR', publisher: { '@id': origin + '#persona' } },
+];
+if (article) {
+  graph.push({
+    '@type': 'NewsArticle',
+    headline: title,
+    description,
+    image: [ogImage],
+    datePublished: article.fecha,
+    mainEntityOfPage: canonical,
+    author: { '@id': origin + '#persona' },
+    publisher: { '@id': origin + '#persona' },
+    inLanguage: 'es-AR',
+  });
+}
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 <!doctype html>
 <html lang="es">
@@ -28,11 +50,13 @@ const jsonLd = {
   <link rel="canonical" href={canonical}>
   {noindex && <meta name="robots" content="noindex">}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification}>}
   <meta name="theme-color" content="#0B0F14">
 
   <meta property="og:title" content={title}>
-  <meta property="og:description" content="Diputada provincial por La Pampa · UCR. Energía, salud mental, niñez, entornos digitales y transparencia.">
-  <meta property="og:type" content="website">
+  <meta property="og:description" content={description}>
+  <meta property="og:site_name" content="Gisela Cuadrado">
+  <meta property="og:type" content={article ? "article" : "website"}>
   <meta property="og:url" content={canonical}>
   <meta property="og:locale" content="es_AR">
   <meta property="og:image" content={ogImage}>

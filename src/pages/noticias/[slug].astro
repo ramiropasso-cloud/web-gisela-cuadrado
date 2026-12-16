@@ -12,7 +12,7 @@ const { n } = Astro.props;
 const d = n.data;
 const { Content } = await render(n);
 ---
-<Base title={`${d.titulo_nota || d.titulo} — Gisela Cuadrado`} description={d.bajada || d.texto} image={d.imagen}>
+<Base title={`${d.titulo_nota || d.titulo} — Gisela Cuadrado`} description={d.bajada || d.texto} image={d.imagen} article={{ fecha: d.fecha }}>
   <Header home={false} />
   <main id="contenido" class="wrap nota">
     <a class="nota-back" href="/noticias/">← Todas las noticias</a>
